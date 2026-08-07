@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Ultimate Ecosystem Aquarium v600 Quest & Hazard Edition</title>
+    <title>Ultimate Canlı Ekosistem Akvaryum v202 Pro</title>
     <style>
         body {
             margin: 0;
@@ -16,7 +16,7 @@
         canvas { display: block; }
         #ui {
             position: absolute;
-            top: 12px;
+            top: 15px;
             left: 50%;
             transform: translateX(-50%);
             display: flex;
@@ -30,7 +30,7 @@
             background: rgba(0, 119, 182, 0.45);
             border: 1px solid rgba(255, 255, 255, 0.3);
             color: #fff;
-            padding: 6px 12px;
+            padding: 7px 14px;
             border-radius: 12px;
             cursor: pointer;
             font-size: 11px;
@@ -45,31 +45,15 @@
             transform: scale(1.05);
             box-shadow: 0 0 15px rgba(0,180,216,0.6);
         }
-        #quest-box {
-            position: absolute;
-            top: 70px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(255, 183, 3, 0.2);
-            border: 1px solid #ffb703;
-            padding: 6px 16px;
-            border-radius: 20px;
-            color: #ffb703;
-            font-size: 12px;
-            font-weight: bold;
-            backdrop-filter: blur(6px);
-            z-index: 10;
-            text-shadow: 0 0 5px rgba(0,0,0,0.8);
-        }
         #counter {
             position: absolute;
-            top: 15px;
-            right: 20px;
+            top: 20px;
+            right: 25px;
             color: rgba(255, 255, 255, 0.9);
-            font-size: 11px;
+            font-size: 13px;
             font-weight: bold;
             background: rgba(0, 30, 60, 0.85);
-            padding: 10px 16px;
+            padding: 12px 18px;
             border-radius: 14px;
             backdrop-filter: blur(8px);
             z-index: 10;
@@ -92,11 +76,11 @@
             backdrop-filter: blur(8px);
             z-index: 10;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            width: 230px;
+            width: 240px;
         }
-        .control-row { margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+        .control-row { margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
         .control-row:last-child { margin-bottom: 0; }
-        .control-row input { accent-color: #00b4d8; width: 80px; cursor: pointer; }
+        .control-row input { accent-color: #00b4d8; width: 100px; cursor: pointer; }
         #info {
             position: absolute;
             bottom: 15px;
@@ -109,76 +93,34 @@
             text-align: center;
             z-index: 10;
             background: rgba(0,0,0,0.6);
-            padding: 5px 14px;
+            padding: 6px 16px;
             border-radius: 20px;
             backdrop-filter: blur(4px);
         }
-        #season-banner, #toast-banner {
+        #season-banner {
             position: absolute;
-            top: 30%;
+            top: 40%;
             left: 50%;
             transform: translate(-50%, -50%) scale(0.8);
             color: #fff;
-            font-size: 22px;
+            font-size: 32px;
             font-weight: 800;
             text-shadow: 0 0 20px rgba(0, 180, 216, 0.9), 0 0 40px rgba(0,0,0,0.9);
             pointer-events: none;
             z-index: 100;
             opacity: 0;
-            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            background: rgba(0, 20, 40, 0.85);
-            padding: 14px 30px;
-            border-radius: 40px;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: rgba(0, 20, 40, 0.75);
+            padding: 16px 36px;
+            border-radius: 50px;
             border: 2px solid rgba(255,255,255,0.3);
             backdrop-filter: blur(10px);
-            text-align: center;
         }
-        #season-banner.show, #toast-banner.show {
+        #season-banner.show {
             opacity: 1;
             transform: translate(-50%, -50%) scale(1);
         }
-
-        #shop-modal {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 380px;
-            background: rgba(5, 20, 45, 0.95);
-            border: 2px solid #00b4d8;
-            border-radius: 20px;
-            padding: 20px;
-            color: #fff;
-            z-index: 200;
-            display: none;
-            backdrop-filter: blur(12px);
-            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
-            max-height: 80vh;
-            overflow-y: auto;
-        }
-        #shop-modal h2 { margin-top: 0; color: #ffb703; text-align: center; font-size: 18px; }
-        .shop-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(255,255,255,0.05);
-            padding: 10px;
-            border-radius: 10px;
-            margin-bottom: 8px;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-        .shop-item span { font-size: 12px; }
-        .shop-item button {
-            background: #ffb703;
-            color: #000;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .shop-item button:hover { background: #ffd166; transform: scale(1.05); }
-
+        /* Sağ Tık Menüsü */
         #fish-menu {
             position: absolute;
             display: none;
@@ -195,8 +137,8 @@
         }
         #fish-menu input {
             width: 100%;
-            padding: 5px;
-            margin-top: 4px;
+            padding: 6px;
+            margin-top: 5px;
             margin-bottom: 8px;
             border-radius: 6px;
             border: 1px solid #00b4d8;
@@ -205,94 +147,69 @@
             box-sizing: border-box;
             outline: none;
         }
-        .close-btn { position: absolute; top: 8px; right: 10px; cursor: pointer; color: #ff5964; font-weight: bold; }
+        #fish-menu button {
+            width: 100%;
+            padding: 6px;
+            margin-top: 4px;
+        }
+        .close-btn {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            cursor: pointer;
+            color: #ff5964;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .save-msg {
+            color: #70e000;
+            font-size: 10px;
+            text-align: center;
+            display: none;
+            margin-top: 4px;
+        }
     </style>
 </head>
 <body>
 
     <div id="season-banner">❄️ KIŞ MEVSİMİ BAŞLADI</div>
-    <div id="toast-banner">🏆 BAŞARIM KAZANILDI!</div>
-
-    <div id="quest-box">📜 Aktif Görev: <span id="quest-text">Akvaryuma 2 bitki ek (0/2)</span></div>
 
     <div id="ui">
-        <button onclick="openShop()" style="background: rgba(255, 183, 3, 0.4); border-color: #ffb703;">🛒 Mağaza</button>
-        <button onclick="addFishBatch()">🐟 Normal Balık</button>
-        <button onclick="addSnail()">🐚 Salyangoz</button>
+        <button onclick="addFishBatch()">🐟 Çeşitli Balık Ekle</button>
         <button onclick="setFoodType('normal')" id="btn-normal" class="active">Normal Yem</button>
         <button onclick="setFoodType('tropical')" id="btn-tropical">🌴 Tropikal Yem</button>
-        <button onclick="toggleMode('plant')" id="btn-plant">🌱 Bitki Eke</button>
-        <button onclick="toggleMode('medicine')" id="btn-medicine">💊 İlaç</button>
-        <button onclick="cleanFilter()" style="background: rgba(46, 196, 182, 0.4);">🧼 Filtre Temizle</button>
         <button onclick="toggleMode('net')" id="btn-net">🎣 Kepçe</button>
         <button onclick="toggleMode('siphon')" id="btn-siphon">🧹 Dip Süpürgesi</button>
         <button onclick="toggleMode('clean')" id="btn-clean">🧽 Cam Sil</button>
         <button onclick="toggleBubbleStorm()" id="btn-storm">🌪️ Oksijen Fırtınası</button>
-        <button onclick="toggleAquariumLight()" id="btn-light" class="active">💡 Işık</button>
-    </div>
-
-    <div id="shop-modal">
-        <span class="close-btn" onclick="closeShop()">✖</span>
-        <h2>🛒 Akvaryum Mağazası</h2>
-        <div class="shop-item">
-            <div><strong>🦀 Kırmızı Yengeç</strong><br><small>Dipte gezinen kısçaklı</small></div>
-            <button onclick="buyItem('crab', 35)">35 🪙</button>
-        </div>
-        <div class="shop-item">
-            <div><strong>🦈 Vahşi Piranha</strong><br><small>Diğer balıkları darlar</small></div>
-            <button onclick="buyItem('piranha', 60)">60 🪙</button>
-        </div>
-        <div class="shop-item">
-            <div><strong>🧹 Vatoz Balığı</strong><br><small>Cama yapışıp temizler</small></div>
-            <button onclick="buyItem('pleco', 40)">40 🪙</button>
-        </div>
-        <div class="shop-item">
-            <div><strong>🐟 Çöpçü Balığı</strong><br><small>Dipteki yemleri yer</small></div>
-            <button onclick="buyItem('corydoras', 25)">25 🪙</button>
-        </div>
-        <div class="shop-item">
-            <div><strong>🧡 Obur Japon Balığı</strong><br><small>Büyük sevimli yüzücü</small></div>
-            <button onclick="buyItem('goldfish', 50)">50 🪙</button>
-        </div>
-        <div class="shop-item">
-            <div><strong>💀 Baloncuklu Kuru Kafa</strong><br><small>Köpük fırlatır</small></div>
-            <button onclick="buyItem('skull', 80)">80 🪙</button>
-        </div>
-        <div class="shop-item">
-            <div><strong>🏰 Batık Şato</strong><br><small>Balıklar arkasına saklanır</small></div>
-            <button onclick="buyItem('castle', 120)">120 🪙</button>
-        </div>
+        <button onclick="resetData()" style="background: rgba(220, 50, 50, 0.5);">🗑️ Sıfırla</button>
     </div>
 
     <div id="lab-panel">
         <div class="control-row"><span>Sıcaklık:</span> <input type="range" id="tempRange" min="10" max="32" value="24" step="0.5" oninput="updateEnv()"> <span id="tempVal" style="color:#00b4d8; font-weight:bold;">24°C</span></div>
         <div class="control-row"><span>Oksijen:</span> <span id="oxVal" style="color:#2ec4b6; font-weight:bold;">85%</span></div>
-        <div class="control-row"><span>Amonyak:</span> <span id="ammoniaVal" style="color:#ff5964; font-weight:bold;">0%</span></div>
-        <div class="control-row"><span>Filtre Sağlığı:</span> <span id="filterVal" style="color:#70e000; font-weight:bold;">100%</span></div>
+        <div class="control-row"><span>Kirlilik:</span> <span id="pollutionVal" style="color:#ff5964; font-weight:bold;">0%</span></div>
         <div class="control-row"><span>Cam Kir:</span> <span id="glassVal" style="color:#70e000; font-weight:bold;">0%</span></div>
         <div class="control-row"><span>Mevsim:</span> <span id="seasonVal" style="color:#90e0ef; font-weight:bold;">KIŞ</span></div>
-        <div class="control-row"><span>Zaman:</span> <span id="timeVal" style="color:#ffb703; font-weight:bold;">GÜNDÜZ</span></div>
     </div>
 
     <div id="counter">
-        <div style="font-size: 14px; color: #ffb703; margin-bottom: 2px;">Altın: <span id="goldCount">100</span> 🪙</div>
-        <div>Canlı Balık: <span id="fishCount" style="color:#00b4d8;">0</span></div>
-        <div>Yavru Balık: <span id="babyCount" style="color:#70e000;">0</span></div>
-        <div>Salyangoz: <span id="snailCount" style="color:#ffb703;">0</span></div>
-        <div>Bitki Sayısı: <span id="plantCount" style="color:#2ec4b6;">0</span></div>
+        <div>Canlı: <span id="fishCount" style="color:#00b4d8;">0</span></div>
+        <div>Yavru: <span id="babyCount" style="color:#70e000;">0</span></div>
     </div>
 
-    <div id="info">Sol Tık: Yem At / Etkileşim | Orta Tık: Çağır | Sağ Tık: Balık Detayı</div>
+    <div id="info">Sol Tık: Tut/Sürükle veya Yem At | Orta Tık: Balıkları Çağır | Sağ Tık: Menü</div>
 
     <div id="fish-menu">
         <span class="close-btn" onclick="closeFishMenu()">✖</span>
-        <div style="font-weight:bold; color:#00b4d8; margin-bottom:8px;">Balık Detayları</div>
+        <div style="font-weight:bold; color:#00b4d8; margin-bottom:8px;">Balık Ayarları</div>
         <label>İsim:</label>
-        <input type="text" id="menu-fish-name" placeholder="İsim...">
-        <div style="margin-bottom:3px;">Tür: <span id="menu-fish-type" style="color:#e0a96d;">Normal</span></div>
+        <input type="text" id="menu-fish-name" placeholder="İsim yazın...">
         <div style="margin-bottom:3px;">Yaş: <span id="menu-fish-age" style="color:#ffb703;">0 dk</span></div>
-        <div style="margin-bottom:3px;">Beslenme: <span id="menu-fish-feed" style="color:#70e000;">0/50</span></div>
+        <div style="margin-bottom:3px;">Yemlenme: <span id="menu-fish-feed" style="color:#70e000;">0/50</span></div>
+        <div style="margin-bottom:8px;">Sağlık: <span id="menu-fish-health" style="color:#00b4d8;">100%</span></div>
         <button onclick="saveFishMenu()">💾 Kaydet</button>
+        <div id="save-msg" class="save-msg">✓ Kaydedildi!</div>
     </div>
 
     <canvas id="aquarium"></canvas>
@@ -301,94 +218,26 @@
         const canvas = document.getElementById('aquarium');
         const ctx = canvas.getContext('2d');
 
-        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
         window.addEventListener('resize', resize);
         resize();
 
-        let gold = 100;
         let activeTool = 'none'; 
         let currentFoodType = 'normal';
         let isBubbleStormActive = false;
-        let isLightOn = true;
-        let isNightTime = false;
         let temperature = 24;
         let oxygen = 85;
-        let ammonia = 0;
-        let filterHealth = 100;
+        let pollution = 0;
         let glassDirty = 0;
         let season = 'kış';
         let menuTargetFish = null;
         let draggedFish = null;
         let isMiddleMouseDown = false;
         let mouseX = 0, mouseY = 0;
-
-        let hasSkull = false;
-        let hasCastle = false;
-
-        // GÖREV SİSTEMİ
-        let quests = [
-            { id: 'plant', desc: 'Akvaryuma 2 bitki ek', target: 2, current: 0, reward: 30 },
-            { id: 'clean', desc: 'Camdaki kiri tamamen temizle', target: 1, current: 0, reward: 25 },
-            { id: 'feed', desc: 'Balıkları 10 kez besle', target: 10, current: 0, reward: 40 }
-        ];
-        let currentQuestIndex = 0;
-
-        function updateQuestProgress(type, amount = 1) {
-            let q = quests[currentQuestIndex];
-            if (!q) return;
-            if (q.id === type) {
-                q.current += amount;
-                if (q.current >= q.target) {
-                    addGold(q.reward);
-                    showToast(`🏆 Görev Tamamlandı! (+${q.reward} 🪙)`);
-                    currentQuestIndex++;
-                    if (currentQuestIndex < quests.length) {
-                        document.getElementById('quest-text').innerText = `${quests[currentQuestIndex].desc} (0/${quests[currentQuestIndex].target})`;
-                    } else {
-                        document.getElementById('quest-text').innerText = 'Tüm görevler bitti! Efsanesin!';
-                    }
-                } else {
-                    document.getElementById('quest-text').innerText = `${q.desc} (${q.current}/${q.target})`;
-                }
-            }
-        }
-
-        function addGold(amount) {
-            gold += amount;
-            document.getElementById('goldCount').innerText = gold;
-        }
-
-        function openShop() { document.getElementById('shop-modal').style.display = 'block'; }
-        function closeShop() { document.getElementById('shop-modal').style.display = 'none'; }
-
-        function buyItem(type, cost) {
-            if (gold < cost) {
-                alert("Yeterli altının yok kanka!");
-                return;
-            }
-            addGold(-cost);
-            if (type === 'pleco') fishes.push(new Fish(100, canvas.height/2, false, 'pleco'));
-            if (type === 'corydoras') fishes.push(new Fish(canvas.width/2, canvas.height - 40, false, 'corydoras'));
-            if (type === 'goldfish') fishes.push(new Fish(canvas.width/2, canvas.height/2, false, 'goldfish'));
-            if (type === 'piranha') fishes.push(new Fish(canvas.width/2, canvas.height/2, false, 'piranha'));
-            if (type === 'crab') crabs.push(new Crab(canvas.width/2));
-            if (type === 'skull') { hasSkull = true; showToast('💀 Kuru Kafa Eklendi!'); }
-            if (type === 'castle') { hasCastle = true; showToast('🏰 Batık Şato Eklendi!'); }
-            closeShop();
-        }
-
-        function cleanFilter() {
-            filterHealth = 100;
-            ammonia = Math.max(0, ammonia - 30);
-            showToast('🧼 Filtre Pırıl Pırıl Temizlendi!');
-        }
-
-        function showToast(text) {
-            const toast = document.getElementById('toast-banner');
-            toast.innerText = text;
-            toast.classList.add('show');
-            setTimeout(() => { toast.classList.remove('show'); }, 3000);
-        }
+        let tempDangerTimer = 0;
 
         function updateEnv() {
             temperature = parseFloat(document.getElementById('tempRange').value);
@@ -396,22 +245,19 @@
         }
 
         function setFoodType(type) {
-            currentFoodType = type; activeTool = 'none';
-            ['normal', 'tropical'].forEach(t => document.getElementById(`btn-${t}`).classList.remove('active'));
+            currentFoodType = type;
+            ['normal', 'tropical'].forEach(t => {
+                const btn = document.getElementById(`btn-${t}`);
+                if(btn) btn.classList.remove('active');
+            });
             document.getElementById(`btn-${type}`).classList.add('active');
-            updateToolButtons();
         }
 
         function toggleMode(mode) {
             activeTool = activeTool === mode ? 'none' : mode;
-            updateToolButtons();
-        }
-
-        function updateToolButtons() {
-            ['net', 'siphon', 'clean', 'plant', 'medicine'].forEach(m => {
-                const btn = document.getElementById(`btn-${m}`);
-                if (btn) btn.classList.toggle('active', activeTool === m);
-            });
+            document.getElementById('btn-net').classList.toggle('active', activeTool === 'net');
+            document.getElementById('btn-siphon').classList.toggle('active', activeTool === 'siphon');
+            document.getElementById('btn-clean').classList.toggle('active', activeTool === 'clean');
         }
 
         function toggleBubbleStorm() {
@@ -419,9 +265,36 @@
             document.getElementById('btn-storm').classList.toggle('active', isBubbleStormActive);
         }
 
-        function toggleAquariumLight() {
-            isLightOn = !isLightOn;
-            document.getElementById('btn-light').classList.toggle('active', isLightOn);
+        function showSeasonBanner(text) {
+            const banner = document.getElementById('season-banner');
+            banner.innerText = text;
+            banner.classList.add('show');
+            setTimeout(() => { banner.classList.remove('show'); }, 3500);
+        }
+
+        let audioCtx = null;
+        function initAudio() {
+            if (audioCtx) return;
+            try {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const bufferSize = 2 * audioCtx.sampleRate;
+                const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) output[i] = Math.random() * 2 - 1;
+                
+                const whiteNoise = audioCtx.createBufferSource();
+                whiteNoise.buffer = noiseBuffer;
+                whiteNoise.loop = true;
+                
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'lowpass'; filter.frequency.value = 140;
+                
+                const gainNode = audioCtx.createGain();
+                gainNode.gain.value = 0.03;
+                
+                whiteNoise.connect(filter); filter.connect(gainNode); gainNode.connect(audioCtx.destination);
+                whiteNoise.start(0);
+            } catch(e){}
         }
 
         class Ripple {
@@ -450,7 +323,7 @@
                     if (this.y >= canvas.height - 35) {
                         this.y = canvas.height - 35;
                         this.isAtBottom = true;
-                        ammonia = Math.min(100, ammonia + 0.2);
+                        pollution = Math.min(100, pollution + 0.2); 
                     }
                 }
             }
@@ -461,149 +334,52 @@
         }
         let foods = [];
 
-        class Plant {
-            constructor(x) {
-                this.x = x;
-                this.height = Math.random() * 80 + 100;
-                this.leaves = Math.floor(Math.random() * 4) + 5;
-            }
-            draw() {
-                ctx.save();
-                ctx.strokeStyle = '#2ec4b6'; ctx.lineWidth = 4;
-                ctx.beginPath();
-                ctx.moveTo(this.x, canvas.height - 20);
-                ctx.quadraticCurveTo(this.x + Math.sin(Date.now()*0.002)*15, canvas.height - 20 - this.height/2, this.x, canvas.height - 20 - this.height);
-                ctx.stroke();
-
-                ctx.fillStyle = '#70e000';
-                for(let i=1; i<=this.leaves; i++) {
-                    let ly = canvas.height - 20 - (this.height / this.leaves) * i;
-                    let offset = (i % 2 === 0 ? 1 : -1) * 15;
-                    ctx.beginPath();
-                    ctx.ellipse(this.x + offset, ly, 12, 5, Math.PI/4, 0, Math.PI*2);
-                    ctx.fill();
-                }
-                ctx.restore();
-            }
-        }
-        let plants = [];
-
-        class Snail {
-            constructor(x) {
-                this.x = x; this.y = canvas.height - 30;
-                this.speed = 0.3; this.dir = Math.random() < 0.5 ? 1 : -1;
-            }
-            update() {
-                this.x += this.speed * this.dir;
-                if (this.x < 30 || this.x > canvas.width - 30) this.dir *= -1;
-                foods.forEach((f, idx) => {
-                    if (f.isAtBottom && Math.abs(f.x - this.x) < 20) {
-                        foods.splice(idx, 1);
-                        ammonia = Math.max(0, ammonia - 0.5);
-                    }
-                });
-                glassDirty = Math.max(0, glassDirty - 0.005);
-            }
-            draw() {
-                ctx.save(); ctx.translate(this.x, this.y);
-                ctx.fillStyle = '#ffb703'; ctx.beginPath(); ctx.arc(0, 0, 10, 0, Math.PI*2); ctx.fill();
-                ctx.fillStyle = '#6b4226'; ctx.beginPath(); ctx.arc(-2 * this.dir, -2, 6, 0, Math.PI*2); ctx.fill();
-                ctx.restore();
-            }
-        }
-        let snails = [];
-
-        class Crab {
-            constructor(x) {
-                this.x = x; this.y = canvas.height - 25;
-                this.speed = 0.6; this.dir = Math.random() < 0.5 ? 1 : -1;
-            }
-            update() {
-                this.x += this.speed * this.dir;
-                if (this.x < 40 || this.x > canvas.width - 40) this.dir *= -1;
-                foods.forEach((f, idx) => {
-                    if (f.isAtBottom && Math.abs(f.x - this.x) < 25) {
-                        foods.splice(idx, 1);
-                    }
-                });
-            }
-            draw() {
-                ctx.save(); ctx.translate(this.x, this.y);
-                ctx.fillStyle = '#e63946';
-                ctx.beginPath(); ctx.ellipse(0, 0, 12, 8, 0, 0, Math.PI*2); ctx.fill();
-                // Kıskaçlar
-                ctx.fillRect(-14, -8, 5, 5); ctx.fillRect(9, -8, 5, 5);
-                ctx.restore();
-            }
-        }
-        let crabs = [];
-
         class Fish {
-            constructor(x, y, isBaby = false, customType = 'normal') {
+            constructor(x, y, isBaby = false) {
                 this.x = x; this.y = y;
                 this.isBaby = isBaby;
-                this.customType = customType; 
-                
-                this.baseSize = isBaby ? 8 : (customType === 'goldfish' || customType === 'piranha' ? 22 : 14);
+                this.species = Math.floor(Math.random() * 4);
+                this.baseSize = isBaby ? (Math.random() * 2 + 6) : (Math.random() * 6 + 14);
                 this.size = this.baseSize;
-                this.speed = customType === 'pleco' ? 0.8 : (customType === 'corydoras' ? 1.5 : (customType === 'piranha' ? 2.8 : 2.2));
+                this.speed = isBaby ? 2.8 : (Math.random() * 1.2 + 2.0);
                 this.health = 100; 
-                this.isSick = false;
                 this.feedCount = 0; 
                 this.birthTime = Date.now(); 
                 this.isDead = false;
                 this.deadAlpha = 1.0;
                 this.isDragged = false;
 
-                let isMutation = Math.random() < 0.05;
-                if (isMutation) {
-                    this.palette = { body: '#00f5d4', back: '#7b2cbf' };
-                } else if (customType === 'piranha') {
-                    this.palette = { body: '#d62828', back: '#003049' };
-                } else if (customType === 'goldfish') {
-                    this.palette = { body: '#ffb703', back: '#fb8500' };
-                } else {
-                    this.palette = { body: '#4ea8de', back: '#1d3557' };
-                }
-
+                const palettes = [
+                    { body: '#e0a96d', back: '#9d6b53' }, 
+                    { body: '#4ea8de', back: '#1d3557' }, 
+                    { body: '#ff5964', back: '#c1121f' },
+                    { body: '#70e000', back: '#38b000' }
+                ];
+                this.palette = palettes[Math.floor(Math.random() * palettes.length)];
                 this.angle = Math.random() * Math.PI * 2;
                 this.targetAngle = this.angle;
-                this.name = customType.toUpperCase();
+                this.name = isBaby ? 'Yavru Balık' : 'Balık';
             }
 
-            getAgeInMinutes() { return Math.floor((Date.now() - this.birthTime) / 60000); }
+            getAgeInMinutes() {
+                return Math.floor((Date.now() - this.birthTime) / 60000);
+            }
 
             update() {
                 if (this.isDragged) return;
 
                 if (this.isDead) {
-                    this.y += 1.0; this.angle = Math.PI; this.deadAlpha -= 0.003;
+                    this.y += 1.0;
+                    this.angle = Math.PI;
+                    this.deadAlpha -= 0.003;
                     return;
                 }
 
-                if (this.customType === 'pleco') {
-                    this.y += Math.sin(Date.now()*0.002) * 0.8;
-                    glassDirty = Math.max(0, glassDirty - 0.02);
-                    return;
-                }
-
-                if (this.customType === 'corydoras') {
-                    this.y = canvas.height - 40;
-                    this.x += Math.cos(this.angle) * this.speed;
-                    if (this.x < 30 || this.x > canvas.width - 30) this.angle += Math.PI;
-                    foods.forEach((f, idx) => {
-                        if (f.isAtBottom && Math.abs(f.x - this.x) < 25) {
-                            foods.splice(idx, 1);
-                            this.feedCount++;
-                        }
-                    });
-                    return;
-                }
-
-                let speedMult = isNightTime ? 0.4 : 1.0;
+                if (this.getAgeInMinutes() >= 60) this.isDead = true;
 
                 if (isMiddleMouseDown) {
-                    let dx = mouseX - this.x; let dy = mouseY - this.y;
+                    let dx = mouseX - this.x;
+                    let dy = mouseY - this.y;
                     this.targetAngle = Math.atan2(dy, dx);
                     let currSpeed = this.speed * 2.2;
                     let angleDiff = Math.atan2(Math.sin(this.targetAngle - this.angle), Math.cos(this.targetAngle - this.angle));
@@ -621,12 +397,12 @@
                     }
                 }
 
-                let currentMoveSpeed = this.speed * speedMult;
+                let currentMoveSpeed = this.speed;
 
                 if (targetX !== null) {
                     let dx = targetX - this.x; let dy = targetY - this.y;
                     this.targetAngle = Math.atan2(dy, dx);
-                    currentMoveSpeed = this.speed * 1.8 * speedMult;
+                    currentMoveSpeed = this.speed * 1.8;
                 } else if (Math.random() < 0.04) {
                     this.targetAngle += (Math.random() - 0.5) * 1.8;
                 }
@@ -641,11 +417,16 @@
                 if (this.x < m) { this.targetAngle = 0; this.x = m; }
                 if (this.x > canvas.width - m) { this.targetAngle = Math.PI; this.x = canvas.width - m; }
                 if (this.y < m + 40) { this.targetAngle = Math.PI / 2; this.y = m + 40; }
-                if (this.y > canvas.height - 50) { this.targetAngle = -Math.PI / 2; this.y = canvas.height - 55; }
+                if (this.y > canvas.height - 50) { 
+                    this.targetAngle = -Math.PI / 2 + (Math.random() - 0.5); 
+                    this.y = canvas.height - 55; 
+                }
             }
 
             draw() {
-                ctx.save(); ctx.translate(this.x, this.y); ctx.rotate(this.angle);
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
                 if (this.isDead) ctx.globalAlpha = Math.max(0, this.deadAlpha);
 
                 ctx.fillStyle = this.palette.body;
@@ -669,23 +450,122 @@
                 ctx.fillStyle = '#000000';
                 ctx.beginPath(); ctx.arc(this.size / 2 + 0.5, -this.size / 5, this.size / 8, 0, Math.PI * 2); ctx.fill();
 
-                if (this.isSick) {
-                    ctx.fillStyle = '#ffffff';
-                    ctx.beginPath(); ctx.arc(-2, -2, 2.5, 0, Math.PI*2); ctx.fill();
-                    ctx.beginPath(); ctx.arc(4, 2, 2, 0, Math.PI*2); ctx.fill();
-                }
-
                 ctx.restore();
+
+                if (!this.isDead && this.name) {
+                    ctx.save();
+                    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+                    ctx.font = '10px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(this.name, this.x, this.y - this.size - 8);
+                    ctx.restore();
+                }
             }
         }
 
+        class Jellyfish {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.speed = 0.5; this.pulse = 0;
+            }
+            update() {
+                this.y -= this.speed;
+                this.pulse += 0.05;
+                if (this.y < -50) { this.y = canvas.height + 50; this.x = Math.random() * canvas.width; }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                let r = 15 + Math.sin(this.pulse) * 3;
+                ctx.fillStyle = 'rgba(180, 100, 255, 0.35)';
+                ctx.beginPath(); ctx.arc(0, 0, r, Math.PI, 0); ctx.fill();
+                ctx.strokeStyle = 'rgba(200, 150, 255, 0.5)';
+                for(let i=-10; i<=10; i+=5) {
+                    ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + Math.sin(this.pulse)*4, 25); ctx.stroke();
+                }
+                ctx.restore();
+            }
+        }
+        const jellies = Array.from({length: 4}, () => new Jellyfish());
+
         let fishes = [];
 
-        window.addEventListener('mousedown', (e) => {
-            mouseX = e.clientX; mouseY = e.clientY;
-            if (e.target.closest('#fish-menu') || e.target.closest('#shop-modal')) return;
+        function saveData() {
+            const data = {
+                temperature, oxygen, pollution, glassDirty, season,
+                foods: foods.map(f => ({x: f.x, y: f.y, type: f.type, isAtBottom: f.isAtBottom})),
+                fishes: fishes.filter(f => !f.isDead).map(f => ({
+                    x: f.x, y: f.y, isBaby: f.isBaby, species: f.species,
+                    size: f.size, speed: f.speed, feedCount: f.feedCount,
+                    birthTime: f.birthTime, name: f.name, palette: f.palette
+                }))
+            };
+            localStorage.setItem('aquarium_save_v201', JSON.stringify(data));
+        }
 
-            if (e.button === 1) { e.preventDefault(); isMiddleMouseDown = true; return; }
+        function loadData() {
+            const raw = localStorage.getItem('aquarium_save_v201');
+            if (!raw) {
+                for (let i = 0; i < 8; i++) fishes.push(new Fish(Math.random() * canvas.width, Math.random() * (canvas.height - 150)));
+                return;
+            }
+            try {
+                const data = JSON.parse(raw);
+                temperature = data.temperature || 24;
+                oxygen = data.oxygen || 85;
+                pollution = data.pollution || 0;
+                glassDirty = data.glassDirty || 0;
+                season = data.season || 'kış';
+                
+                document.getElementById('tempRange').value = temperature;
+                updateEnv();
+                document.getElementById('seasonVal').innerText = season.toUpperCase();
+
+                if (data.foods) {
+                    foods = data.foods.map(f => {
+                        let food = new Food(f.x, f.y, f.type);
+                        food.isAtBottom = f.isAtBottom;
+                        return food;
+                    });
+                }
+
+                if (data.fishes) {
+                    fishes = data.fishes.map(f => {
+                        let fish = new Fish(f.x, f.y, f.isBaby);
+                        fish.species = f.species;
+                        fish.size = f.size;
+                        fish.speed = f.speed;
+                        fish.feedCount = f.feedCount;
+                        fish.birthTime = f.birthTime;
+                        fish.name = f.name;
+                        fish.palette = f.palette;
+                        return fish;
+                    });
+                }
+            } catch(e) {}
+        }
+
+        function resetData() {
+            if (confirm("Akvaryumu sıfırlamak istediğine emin misin?")) {
+                localStorage.removeItem('aquarium_save_v201');
+                location.reload();
+            }
+        }
+
+        // TIKLAMA VE FARE OLAYLARI
+        window.addEventListener('mousedown', (e) => {
+            initAudio();
+            mouseX = e.clientX; mouseY = e.clientY;
+
+            // Eğer menüye tıklandıysa kapatma yapma
+            if (e.target.closest('#fish-menu')) return;
+
+            if (e.button === 1) {
+                e.preventDefault();
+                isMiddleMouseDown = true;
+                return;
+            }
 
             if (e.button === 2) {
                 e.preventDefault();
@@ -696,26 +576,15 @@
             }
 
             if (e.button === 0) {
+                // Sadece dışarı tıklandığında kapansın
+                let target = fishes.find(f => !f.isDead && Math.hypot(f.x - mouseX, f.y - mouseY) < f.size + 15);
+                if (!target && menuTargetFish) closeFishMenu();
+
                 if (activeTool === 'clean') return;
 
-                if (activeTool === 'plant') {
-                    plants.push(new Plant(mouseX));
-                    updateQuestProgress('plant');
-                    ripples.push(new Ripple(mouseX, mouseY));
-                    return;
-                }
-
-                if (activeTool === 'medicine') {
-                    fishes.forEach(f => f.isSick = false);
-                    showToast('💊 İlaç Uygulandı!');
-                    ripples.push(new Ripple(mouseX, mouseY));
-                    return;
-                }
-
                 if (activeTool === 'siphon') {
-                    ammonia = Math.max(0, ammonia - 5);
+                    pollution = Math.max(0, pollution - 5);
                     foods = foods.filter(f => Math.hypot(f.x - mouseX, f.y - mouseY) > 60);
-                    addGold(2);
                     ripples.push(new Ripple(mouseX, mouseY));
                     return;
                 }
@@ -728,12 +597,12 @@
 
                 let clickedFish = fishes.find(f => !f.isDead && Math.hypot(f.x - mouseX, f.y - mouseY) < f.size + 15);
                 if (clickedFish) {
-                    draggedFish = clickedFish; draggedFish.isDragged = true;
+                    draggedFish = clickedFish;
+                    draggedFish.isDragged = true;
                     return;
                 }
 
                 foods.push(new Food(mouseX, mouseY, currentFoodType));
-                updateQuestProgress('feed');
                 ripples.push(new Ripple(mouseX, mouseY));
             }
         });
@@ -741,25 +610,30 @@
         window.addEventListener('mousemove', (e) => {
             mouseX = e.clientX; mouseY = e.clientY;
 
-            // OKSİJEN FIRTINASI AÇIKSA FAREDEN BALONCUKLAR PÜSKÜRÜR
+            // OKSİJEN FIRTINASI AÇIKKEN MOUSE'DAN BALONCUK ÇIKMASI
             if (isBubbleStormActive) {
-                for(let i=0; i<2; i++) {
-                    bubbles.push(new CustomBubble(mouseX + (Math.random()-0.5)*20, mouseY + (Math.random()-0.5)*20));
+                for (let i = 0; i < 2; i++) {
+                    cursorBubbles.push(new CursorBubble(mouseX + (Math.random()*12 - 6), mouseY + (Math.random()*12 - 6)));
                 }
             }
 
-            if (draggedFish) { draggedFish.x = mouseX; draggedFish.y = mouseY; }
+            if (draggedFish) {
+                draggedFish.x = mouseX;
+                draggedFish.y = mouseY;
+            }
+
             if (activeTool === 'clean' && e.buttons === 1) {
                 glassDirty = Math.max(0, glassDirty - 1.5);
-                if (glassDirty <= 0) updateQuestProgress('clean');
-                addGold(1);
                 ripples.push(new Ripple(mouseX, mouseY));
             }
         });
 
         window.addEventListener('mouseup', (e) => {
             if (e.button === 1) isMiddleMouseDown = false;
-            if (e.button === 0 && draggedFish) { draggedFish.isDragged = false; draggedFish = null; }
+            if (e.button === 0 && draggedFish) {
+                draggedFish.isDragged = false;
+                draggedFish = null;
+            }
         });
 
         window.addEventListener('contextmenu', e => e.preventDefault());
@@ -770,62 +644,106 @@
             menu.style.display = 'block';
             menu.style.left = Math.min(x, window.innerWidth - 180) + 'px';
             menu.style.top = Math.min(y, window.innerHeight - 200) + 'px';
+            
             document.getElementById('menu-fish-name').value = fish.name || '';
-            document.getElementById('menu-fish-type').innerText = fish.name;
             document.getElementById('menu-fish-age').innerText = fish.getAgeInMinutes() + ' dk';
             document.getElementById('menu-fish-feed').innerText = fish.feedCount + '/50';
+            document.getElementById('menu-fish-health').innerText = Math.floor(fish.health) + '%';
         }
 
-        function closeFishMenu() { document.getElementById('fish-menu').style.display = 'none'; menuTargetFish = null; }
-        function saveFishMenu() { if (menuTargetFish) { menuTargetFish.name = document.getElementById('menu-fish-name').value; closeFishMenu(); } }
+        function closeFishMenu() {
+            document.getElementById('fish-menu').style.display = 'none';
+            document.getElementById('save-msg').style.display = 'none';
+            menuTargetFish = null;
+        }
 
-        function addFishBatch() { for(let i=0; i<3; i++) fishes.push(new Fish(Math.random() * canvas.width, Math.random() * (canvas.height - 150))); }
-        function addSnail() { snails.push(new Snail(Math.random() * canvas.width)); }
-
-        class CustomBubble {
-            constructor(x, y) {
-                this.x = x || Math.random() * canvas.width;
-                this.y = y || canvas.height + 20;
-                this.size = Math.random() * 3 + 1;
-                this.speed = Math.random() * 1.5 + 0.8;
-                this.alpha = 1.0;
+        function saveFishMenu() {
+            if (menuTargetFish) {
+                menuTargetFish.name = document.getElementById('menu-fish-name').value;
+                const msg = document.getElementById('save-msg');
+                msg.style.display = 'block';
+                setTimeout(() => { msg.style.display = 'none'; }, 2000);
             }
-            update() { this.y -= this.speed; if (this.y < -20) this.alpha = 0; }
+            // Artık otomatik kapanmıyor! İstediği zaman ✖ butonu ile kapatacak.
+        }
+
+        function addFishBatch() {
+            for(let i=0; i<5; i++) fishes.push(new Fish(Math.random() * canvas.width, Math.random() * (canvas.height - 150)));
+        }
+
+        // İMLEÇTEN ÇIKAN BALONCUK SINIFI
+        class CursorBubble {
+            constructor(x, y) {
+                this.x = x; this.y = y;
+                this.size = Math.random() * 4 + 2;
+                this.speedY = Math.random() * 2 + 1;
+                this.speedX = (Math.random() - 0.5) * 1.5;
+                this.alpha = 1;
+            }
+            update() {
+                this.y -= this.speedY;
+                this.x += this.speedX;
+                this.alpha -= 0.02;
+            }
+            draw() {
+                if (this.alpha <= 0) return;
+                ctx.fillStyle = `rgba(0, 220, 255, ${this.alpha})`;
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+            }
+        }
+        let cursorBubbles = [];
+
+        class Bubble {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width; 
+                this.y = canvas.height + 20;
+                this.size = Math.random() * 3 + 1; 
+                this.speed = Math.random() * 1.2 + 0.6;
+            }
+            update() {
+                this.y -= this.speed;
+                if (this.y < -20) this.reset();
+            }
             draw() {
                 ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
                 ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
             }
         }
-        let bubbles = Array.from({length: 30}, () => new CustomBubble());
+        const bubbles = Array.from({length: 35}, () => new Bubble());
 
         setInterval(() => {
             season = season === 'kış' ? 'yaz' : 'kış';
             document.getElementById('seasonVal').innerText = season.toUpperCase();
-            showSeasonBanner(season === 'kış' ? '❄️ KIŞ MEVSİMİ' : '☀️ YAZ MEVSİMİ');
+            showSeasonBanner(season === 'kış' ? '❄️ KIŞ MEVSİMİ BAŞLADI' : '☀️ YAZ MEVSİMİ BAŞLADI');
+            tempDangerTimer = 0;
         }, 120000);
 
         setInterval(() => {
-            isNightTime = !isNightTime;
-            document.getElementById('timeVal').innerText = isNightTime ? 'GECE' : 'GÜNDÜZ';
-        }, 180000);
+            if (isBubbleStormActive) {
+                oxygen = Math.min(100, oxygen + 10);
+            }
+        }, 5000);
 
         setInterval(() => {
-            glassDirty = Math.min(100, glassDirty + 0.1);
-            filterHealth = Math.max(0, filterHealth - 0.05);
+            glassDirty = Math.min(100, glassDirty + 0.15);
 
-            if (filterHealth < 30) ammonia = Math.min(100, ammonia + 0.5);
-
-            if (plants.length > 0) oxygen = Math.min(100, oxygen + plants.length * 0.1);
-
-            if (ammonia > 40) {
-                fishes.forEach(f => { if (!f.isSick && Math.random() < 0.08) f.isSick = true; });
+            let isUnsafeTemp = (season === 'kış' && temperature < 16) || (season === 'yaz' && temperature > 28);
+            if (isUnsafeTemp) {
+                tempDangerTimer++;
+                if (tempDangerTimer > 10) {
+                    fishes.forEach(f => { if(!f.isDead && Math.random() < 0.15) f.isDead = true; });
+                }
+            } else {
+                tempDangerTimer = 0;
             }
 
-            fishes.forEach(f => {
-                if (f.isSick) f.health -= 2;
-                if (f.health <= 0) f.isDead = true;
-            });
+            if (pollution >= 100) {
+                fishes.forEach(f => f.isDead = true);
+            }
         }, 1000);
+
+        setInterval(saveData, 2000);
 
         function animate() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -833,71 +751,70 @@
             oxygen = Math.max(0, oxygen - 0.005);
 
             document.getElementById('oxVal').innerText = Math.floor(oxygen) + '%';
-            document.getElementById('ammoniaVal').innerText = Math.floor(ammonia) + '%';
-            document.getElementById('filterVal').innerText = Math.floor(filterHealth) + '%';
+            document.getElementById('pollutionVal').innerText = Math.floor(pollution) + '%';
             document.getElementById('glassVal').innerText = Math.floor(glassDirty) + '%';
 
             let bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-            if (isNightTime) {
-                bgGrad.addColorStop(0, '#000814'); bgGrad.addColorStop(1, '#000105');
-            } else if (season === 'kış') {
-                bgGrad.addColorStop(0, '#002855'); bgGrad.addColorStop(1, '#000511');
+            if (season === 'kış') {
+                bgGrad.addColorStop(0, '#002855');
+                bgGrad.addColorStop(1, '#000511');
             } else {
-                bgGrad.addColorStop(0, '#0077b6'); bgGrad.addColorStop(1, '#03045e');
+                bgGrad.addColorStop(0, '#0077b6');
+                bgGrad.addColorStop(1, '#03045e');
             }
-            ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = bgGrad; 
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            if (hasSkull) {
-                ctx.save(); ctx.fillStyle = '#e0e0e0';
-                ctx.beginPath(); ctx.arc(150, canvas.height - 40, 20, 0, Math.PI*2); ctx.fill();
-                ctx.fillStyle = '#000';
-                ctx.beginPath(); ctx.arc(142, canvas.height - 42, 4, 0, Math.PI*2); ctx.fill();
-                ctx.beginPath(); ctx.arc(158, canvas.height - 42, 4, 0, Math.PI*2); ctx.fill();
-                ctx.restore();
-                if (Math.random() < 0.05) bubbles.push(new CustomBubble(150, canvas.height - 50));
+            // Batık Sandık Dekorasyonu (Akvaryumun Dibi)
+            ctx.save();
+            let chestX = canvas.width - 120;
+            let chestY = canvas.height - 45;
+            ctx.fillStyle = '#6b4226';
+            ctx.fillRect(chestX, chestY, 40, 25);
+            ctx.fillStyle = '#ffb703';
+            ctx.fillRect(chestX + 16, chestY + 8, 8, 8);
+            ctx.restore();
+
+            // Işık süzülmeleri
+            ctx.save();
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
+            for(let i=0; i<3; i++) {
+                ctx.beginPath();
+                ctx.moveTo(100 + i*300, 0);
+                ctx.lineTo(200 + i*300, canvas.height);
+                ctx.lineTo(280 + i*300, canvas.height);
+                ctx.lineTo(150 + i*300, 0);
+                ctx.fill();
             }
+            ctx.restore();
 
-            if (hasCastle) {
-                ctx.save(); ctx.fillStyle = '#555';
-                ctx.fillRect(canvas.width - 220, canvas.height - 90, 80, 70);
-                ctx.fillStyle = '#333';
-                ctx.fillRect(canvas.width - 190, canvas.height - 50, 20, 30);
-                ctx.restore();
+            jellies.forEach(j => { j.update(); j.draw(); });
+            bubbles.forEach(b => { b.update(); b.draw(); });
+
+            // Imleç Baloncukları Çizimi
+            for (let i = cursorBubbles.length - 1; i >= 0; i--) {
+                let cb = cursorBubbles[i];
+                cb.update(); cb.draw();
+                if (cb.alpha <= 0) cursorBubbles.splice(i, 1);
             }
-
-            plants.forEach(p => p.draw());
-
-            if (isLightOn && !isNightTime) {
-                ctx.save(); ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
-                for(let i=0; i<3; i++) {
-                    ctx.beginPath();
-                    ctx.moveTo(100 + i*300, 0); ctx.lineTo(200 + i*300, canvas.height);
-                    ctx.lineTo(280 + i*300, canvas.height); ctx.lineTo(150 + i*300, 0);
-                    ctx.fill();
-                }
-                ctx.restore();
-            }
-
-            for(let i = bubbles.length - 1; i >= 0; i--) {
-                bubbles[i].update(); bubbles[i].draw();
-                if(bubbles[i].alpha <= 0) bubbles.splice(i, 1);
-            }
-
-            snails.forEach(s => { s.update(); s.draw(); });
-            crabs.forEach(c => { c.update(); c.draw(); });
 
             for (let i = foods.length - 1; i >= 0; i--) {
-                let f = foods[i]; f.update(); f.draw();
+                let f = foods[i]; 
+                f.update(); 
+                f.draw();
+
                 let eaten = false;
                 for (let fish of fishes) {
                     if (!fish.isDead && Math.hypot(fish.x - f.x, fish.y - f.y) < fish.size + 10) {
                         eaten = true;
                         fish.feedCount += (f.type === 'tropical' ? 3 : 1);
+
                         if (fish.feedCount >= 50) {
                             fish.feedCount = 0;
-                            fishes.push(new Fish(fish.x, fish.y, true));
-                            addGold(20);
-                            showToast('🍼 Yeni Bir Yavru Doğdu! (+20 🪙)');
+                            let babyNum = Math.floor(Math.random() * 7) + 1;
+                            for(let b=0; b<babyNum; b++) {
+                                fishes.push(new Fish(fish.x + (Math.random()*20-10), fish.y + (Math.random()*20-10), true));
+                            }
                         }
                         break;
                     }
@@ -907,8 +824,12 @@
 
             for (let i = fishes.length - 1; i >= 0; i--) {
                 let fish = fishes[i];
-                fish.update(); fish.draw();
-                if (fish.isDead && fish.deadAlpha <= 0) fishes.splice(i, 1);
+                fish.update();
+                fish.draw();
+
+                if (fish.isDead && fish.deadAlpha <= 0) {
+                    fishes.splice(i, 1);
+                }
             }
 
             ripples.forEach((r, idx) => {
@@ -916,27 +837,31 @@
                 if (r.alpha <= 0) ripples.splice(idx, 1);
             });
 
+            if (pollution > 0) {
+                ctx.fillStyle = `rgba(20, 80, 20, ${pollution / 250})`;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+
             if (glassDirty > 0) {
                 ctx.fillStyle = `rgba(34, 139, 34, ${glassDirty / 200})`;
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
             }
 
-            if (!isLightOn) {
-                ctx.fillStyle = 'rgba(0, 0, 10, 0.7)';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            if (season === 'kış') {
+                ctx.save();
+                ctx.strokeStyle = 'rgba(200, 240, 255, 0.3)';
+                ctx.lineWidth = 10;
+                ctx.strokeRect(0, 0, canvas.width, canvas.height);
+                ctx.restore();
             }
 
             document.getElementById('fishCount').innerText = fishes.filter(f => !f.isDead).length;
             document.getElementById('babyCount').innerText = fishes.filter(f => !f.isDead && f.isBaby).length;
-            document.getElementById('snailCount').innerText = snails.length;
-            document.getElementById('plantCount').innerText = plants.length;
 
             requestAnimationFrame(animate);
         }
 
-        for(let i=0; i<6; i++) fishes.push(new Fish(Math.random() * canvas.width, Math.random() * (canvas.height - 150)));
-        plants.push(new Plant(150), new Plant(canvas.width - 200));
-
+        loadData();
         animate();
     </script>
 </body>
