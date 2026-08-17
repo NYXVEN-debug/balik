@@ -2,7 +2,8 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Ultimate Canlı Ekosistem Akvaryum v202 Pro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Canlı Ekosistem Akvaryum v400 God Mode</title>
     <style>
         body {
             margin: 0;
@@ -20,7 +21,7 @@
             left: 50%;
             transform: translateX(-50%);
             display: flex;
-            gap: 6px;
+            gap: 5px;
             z-index: 10;
             flex-wrap: wrap;
             justify-content: center;
@@ -30,7 +31,7 @@
             background: rgba(0, 119, 182, 0.45);
             border: 1px solid rgba(255, 255, 255, 0.3);
             color: #fff;
-            padding: 7px 14px;
+            padding: 6px 12px;
             border-radius: 12px;
             cursor: pointer;
             font-size: 11px;
@@ -45,23 +46,27 @@
             transform: scale(1.05);
             box-shadow: 0 0 15px rgba(0,180,216,0.6);
         }
-        #counter {
+        #top-right-stats {
             position: absolute;
-            top: 20px;
-            right: 25px;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+        .stat-box {
             color: rgba(255, 255, 255, 0.9);
-            font-size: 13px;
+            font-size: 12px;
             font-weight: bold;
             background: rgba(0, 30, 60, 0.85);
-            padding: 12px 18px;
+            padding: 10px 14px;
             border-radius: 14px;
             backdrop-filter: blur(8px);
-            z-index: 10;
             box-shadow: 0 4px 20px rgba(0,0,0,0.4);
             border: 1px solid rgba(255,255,255,0.15);
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 2px;
         }
         #lab-panel {
             position: absolute;
@@ -76,24 +81,45 @@
             backdrop-filter: blur(8px);
             z-index: 10;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            width: 240px;
+            width: 230px;
         }
-        .control-row { margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+        .control-row { margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
         .control-row:last-child { margin-bottom: 0; }
-        .control-row input { accent-color: #00b4d8; width: 100px; cursor: pointer; }
+        .control-row input { accent-color: #00b4d8; width: 85px; cursor: pointer; }
+        
+        #shop-panel {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 15, 35, 0.9);
+            border: 1px solid rgba(255, 183, 3, 0.4);
+            padding: 14px;
+            border-radius: 16px;
+            color: #fff;
+            font-size: 11px;
+            backdrop-filter: blur(10px);
+            z-index: 10;
+            width: 270px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+        .shop-title { font-weight: bold; color: #ffb703; margin-bottom: 8px; font-size: 13px; text-align: center; }
+        .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .shop-btn { background: rgba(255, 183, 3, 0.2); border: 1px solid #ffb703; font-size: 10px; width: 100%; padding: 6px; }
+        .shop-btn:hover { background: rgba(255, 183, 3, 0.5); }
+
         #info {
             position: absolute;
-            bottom: 15px;
+            bottom: 12px;
             left: 50%;
             transform: translateX(-50%);
             color: rgba(255, 255, 255, 0.8);
-            font-size: 11px;
+            font-size: 10px;
             pointer-events: none;
             letter-spacing: 0.5px;
             text-align: center;
             z-index: 10;
             background: rgba(0,0,0,0.6);
-            padding: 6px 16px;
+            padding: 5px 14px;
             border-radius: 20px;
             backdrop-filter: blur(4px);
         }
@@ -103,24 +129,21 @@
             left: 50%;
             transform: translate(-50%, -50%) scale(0.8);
             color: #fff;
-            font-size: 32px;
+            font-size: 28px;
             font-weight: 800;
-            text-shadow: 0 0 20px rgba(0, 180, 216, 0.9), 0 0 40px rgba(0,0,0,0.9);
+            text-shadow: 0 0 20px rgba(0, 180, 216, 0.9);
             pointer-events: none;
             z-index: 100;
             opacity: 0;
             transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            background: rgba(0, 20, 40, 0.75);
-            padding: 16px 36px;
-            border-radius: 50px;
+            background: rgba(0, 20, 40, 0.85);
+            padding: 14px 30px;
+            border-radius: 40px;
             border: 2px solid rgba(255,255,255,0.3);
             backdrop-filter: blur(10px);
         }
-        #season-banner.show {
-            opacity: 1;
-            transform: translate(-50%, -50%) scale(1);
-        }
-        /* Sağ Tık Menüsü */
+        #season-banner.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
         #fish-menu {
             position: absolute;
             display: none;
@@ -136,42 +159,27 @@
             min-width: 160px;
         }
         #fish-menu input {
-            width: 100%;
-            padding: 6px;
-            margin-top: 5px;
-            margin-bottom: 8px;
-            border-radius: 6px;
-            border: 1px solid #00b4d8;
-            background: #001529;
-            color: #fff;
-            box-sizing: border-box;
-            outline: none;
+            width: 100%; padding: 6px; margin-top: 5px; margin-bottom: 8px;
+            border-radius: 6px; border: 1px solid #00b4d8; background: #001529; color: #fff; box-sizing: border-box; outline: none;
         }
-        #fish-menu button {
-            width: 100%;
-            padding: 6px;
-            margin-top: 4px;
-        }
-        .close-btn {
-            position: absolute;
-            top: 8px;
-            right: 10px;
-            cursor: pointer;
-            color: #ff5964;
-            font-weight: bold;
-            font-size: 14px;
-        }
-        .save-msg {
-            color: #70e000;
-            font-size: 10px;
-            text-align: center;
-            display: none;
-            margin-top: 4px;
+        #fish-menu button { width: 100%; padding: 6px; margin-top: 4px; }
+        .close-btn { position: absolute; top: 8px; right: 10px; cursor: pointer; color: #ff5964; font-weight: bold; font-size: 14px; }
+        .save-msg { color: #70e000; font-size: 10px; text-align: center; display: none; margin-top: 4px; }
+
+        #mobile-menu-toggle { display: none; position: absolute; top: 15px; left: 15px; z-index: 200; background: #0077b6; }
+
+        @media (max-width: 768px) {
+            #mobile-menu-toggle { display: block; }
+            #ui { display: none; flex-direction: column; position: fixed; top: 60px; left: 15px; background: rgba(0,15,35,0.95); padding: 10px; border-radius: 12px; }
+            #ui.mobile-open { display: flex; }
+            #lab-panel { display: none; }
+            #shop-panel { width: 200px; bottom: 10px; right: 10px; font-size: 10px; padding: 8px; }
         }
     </style>
 </head>
 <body>
 
+    <button id="mobile-menu-toggle" onclick="toggleMobileMenu()">📱 Menü</button>
     <div id="season-banner">❄️ KIŞ MEVSİMİ BAŞLADI</div>
 
     <div id="ui">
@@ -182,31 +190,50 @@
         <button onclick="toggleMode('siphon')" id="btn-siphon">🧹 Dip Süpürgesi</button>
         <button onclick="toggleMode('clean')" id="btn-clean">🧽 Cam Sil</button>
         <button onclick="toggleBubbleStorm()" id="btn-storm">🌪️ Oksijen Fırtınası</button>
+        <button onclick="toggleNightMode()" id="btn-night">🌙 Işık / Gece</button>
         <button onclick="resetData()" style="background: rgba(220, 50, 50, 0.5);">🗑️ Sıfırla</button>
+    </div>
+
+    <div id="top-right-stats">
+        <div class="stat-box">
+            <div>Canlı: <span id="fishCount" style="color:#00b4d8;">0</span></div>
+            <div>Yavru: <span id="babyCount" style="color:#70e000;">0</span></div>
+        </div>
+        <div class="stat-box" style="border-color: #ffb703;">
+            <div>💰 Para: <span id="moneyCount" style="color:#ffb703;">50</span> 🪙</div>
+        </div>
     </div>
 
     <div id="lab-panel">
         <div class="control-row"><span>Sıcaklık:</span> <input type="range" id="tempRange" min="10" max="32" value="24" step="0.5" oninput="updateEnv()"> <span id="tempVal" style="color:#00b4d8; font-weight:bold;">24°C</span></div>
+        <div class="control-row"><span>pH Değeri:</span> <input type="range" id="phRange" min="5" max="9" value="7" step="0.1" oninput="updateEnv()"> <span id="phVal" style="color:#ffb703; font-weight:bold;">7.0</span></div>
         <div class="control-row"><span>Oksijen:</span> <span id="oxVal" style="color:#2ec4b6; font-weight:bold;">85%</span></div>
         <div class="control-row"><span>Kirlilik:</span> <span id="pollutionVal" style="color:#ff5964; font-weight:bold;">0%</span></div>
         <div class="control-row"><span>Cam Kir:</span> <span id="glassVal" style="color:#70e000; font-weight:bold;">0%</span></div>
-        <div class="control-row"><span>Mevsim:</span> <span id="seasonVal" style="color:#90e0ef; font-weight:bold;">KIŞ</span></div>
     </div>
 
-    <div id="counter">
-        <div>Canlı: <span id="fishCount" style="color:#00b4d8;">0</span></div>
-        <div>Yavru: <span id="babyCount" style="color:#70e000;">0</span></div>
+    <!-- MAĞAZA PANELİ -->
+    <div id="shop-panel">
+        <div class="shop-title">🛒 Akvaryum Mağazası</div>
+        <div class="shop-grid">
+            <button class="shop-btn" onclick="buyItem('beta')">🐠 Beta (40 🪙)</button>
+            <button class="shop-btn" onclick="buyItem('pirana')">🦈 Pirana (90 🪙)</button>
+            <button class="shop-btn" onclick="buyItem('shark')">🐋 Köpekbalığı (180 🪙)</button>
+            <button class="shop-btn" onclick="buyItem('autofeeder')">🤖 Otom. Yem (120 🪙)</button>
+            <button class="shop-btn" onclick="buyItem('medicine')">💊 İlaç (30 🪙)</button>
+            <button class="shop-btn" onclick="buyItem('rock')">🪨 Kaya (25 🪙)</button>
+        </div>
     </div>
 
-    <div id="info">Sol Tık: Tut/Sürükle veya Yem At | Orta Tık: Balıkları Çağır | Sağ Tık: Menü</div>
+    <div id="info">Sol Tık: Tut/Sürükle, Yem At veya Dekor Taşı | Orta Tık: Balıkları Çağır | Sağ Tık: Menü</div>
 
     <div id="fish-menu">
         <span class="close-btn" onclick="closeFishMenu()">✖</span>
-        <div style="font-weight:bold; color:#00b4d8; margin-bottom:8px;">Balık Ayarları</div>
+        <div style="font-weight:bold; color:#00b4d8; margin-bottom:8px;">Balık Bilgileri</div>
         <label>İsim:</label>
         <input type="text" id="menu-fish-name" placeholder="İsim yazın...">
+        <div style="margin-bottom:3px;">Seviye: <span id="menu-fish-lvl" style="color:#ffb703;">1</span></div>
         <div style="margin-bottom:3px;">Yaş: <span id="menu-fish-age" style="color:#ffb703;">0 dk</span></div>
-        <div style="margin-bottom:3px;">Yemlenme: <span id="menu-fish-feed" style="color:#70e000;">0/50</span></div>
         <div style="margin-bottom:8px;">Sağlık: <span id="menu-fish-health" style="color:#00b4d8;">100%</span></div>
         <button onclick="saveFishMenu()">💾 Kaydet</button>
         <div id="save-msg" class="save-msg">✓ Kaydedildi!</div>
@@ -228,20 +255,34 @@
         let activeTool = 'none'; 
         let currentFoodType = 'normal';
         let isBubbleStormActive = false;
+        let isNightMode = false;
         let temperature = 24;
+        let phLevel = 7.0;
         let oxygen = 85;
         let pollution = 0;
         let glassDirty = 0;
         let season = 'kış';
+        let money = 50;
+        let hasAutoFeeder = false;
+        let decorations = []; // Sürükle-bırak destekli kayalar
+        let crabs = []; // Gece avcıları (Yengeçler)
+        
         let menuTargetFish = null;
         let draggedFish = null;
+        let draggedDeco = null;
         let isMiddleMouseDown = false;
         let mouseX = 0, mouseY = 0;
         let tempDangerTimer = 0;
 
+        function toggleMobileMenu() {
+            document.getElementById('ui').classList.toggle('mobile-open');
+        }
+
         function updateEnv() {
             temperature = parseFloat(document.getElementById('tempRange').value);
+            phLevel = parseFloat(document.getElementById('phRange').value);
             document.getElementById('tempVal').innerText = temperature + '°C';
+            document.getElementById('phVal').innerText = phLevel.toFixed(1);
         }
 
         function setFoodType(type) {
@@ -263,6 +304,15 @@
         function toggleBubbleStorm() {
             isBubbleStormActive = !isBubbleStormActive;
             document.getElementById('btn-storm').classList.toggle('active', isBubbleStormActive);
+        }
+
+        function toggleNightMode() {
+            isNightMode = !isNightMode;
+            document.getElementById('btn-night').classList.toggle('active', isNightMode);
+            if (isNightMode && crabs.length === 0) {
+                crabs.push(new Crab());
+                crabs.push(new Crab());
+            }
         }
 
         function showSeasonBanner(text) {
@@ -295,6 +345,33 @@
                 whiteNoise.connect(filter); filter.connect(gainNode); gainNode.connect(audioCtx.destination);
                 whiteNoise.start(0);
             } catch(e){}
+        }
+
+        function buyItem(item) {
+            if (item === 'beta') {
+                if (money >= 40) { money -= 40; fishes.push(new Fish(canvas.width/2, canvas.height/2, false, 'beta')); }
+                else alert("Yeterli paran yok knk!");
+            } else if (item === 'pirana') {
+                if (money >= 90) { money -= 90; fishes.push(new Fish(canvas.width/2, canvas.height/2, false, 'pirana')); }
+                else alert("Yeterli paran yok knk!");
+            } else if (item === 'shark') {
+                if (money >= 180) { money -= 180; fishes.push(new Fish(canvas.width/2, canvas.height/2, false, 'shark')); }
+                else alert("Yeterli paran yok knk!");
+            } else if (item === 'autofeeder') {
+                if (money >= 120) { 
+                    money -= 120; hasAutoFeeder = true; alert("Otomatik Yemleme Ünitesi kuruldu!"); 
+                } else alert("Yeterli paran yok knk!");
+            } else if (item === 'medicine') {
+                if (money >= 30) { 
+                    money -= 30; pollution = Math.max(0, pollution - 30); glassDirty = Math.max(0, glassDirty - 30);
+                    fishes.forEach(f => f.health = 100); alert("İlaç kullanıldı!"); 
+                } else alert("Yeterli paran yok knk!");
+            } else if (item === 'rock') {
+                if (money >= 25) { 
+                    money -= 25; 
+                    decorations.push({x: Math.random() * (canvas.width - 100) + 50, y: canvas.height - 35, r: 18});
+                } else alert("Yeterli paran yok knk!");
+            }
         }
 
         class Ripple {
@@ -334,17 +411,50 @@
         }
         let foods = [];
 
+        // Gece Avcısı Yengeç Sınıfı
+        class Crab {
+            constructor() {
+                this.x = Math.random() * (canvas.width - 100) + 50;
+                this.y = canvas.height - 30;
+                this.dir = Math.random() > 0.5 ? 1 : -1;
+                this.speed = 0.8;
+            }
+            update() {
+                this.x += this.speed * this.dir;
+                if (this.x < 30 || this.x > canvas.width - 30) this.dir *= -1;
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.fillStyle = '#d90429';
+                ctx.beginPath(); ctx.ellipse(0, 0, 12, 8, 0, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#ef233c';
+                ctx.fillRect(-10, -6, 6, 4); ctx.fillRect(4, -6, 6, 4);
+                ctx.restore();
+            }
+        }
+
         class Fish {
-            constructor(x, y, isBaby = false) {
+            constructor(x, y, isBaby = false, type = 'normal') {
                 this.x = x; this.y = y;
                 this.isBaby = isBaby;
-                this.species = Math.floor(Math.random() * 4);
-                this.baseSize = isBaby ? (Math.random() * 2 + 6) : (Math.random() * 6 + 14);
+                this.type = type; 
+                this.level = 1;
+                this.xp = 0;
+                
+                if (type === 'shark') { this.baseSize = 45; this.speed = 1.8; }
+                else if (type === 'pirana') { this.baseSize = 25; this.speed = 2.5; }
+                else if (type === 'beta') { this.baseSize = 20; this.speed = 2.2; }
+                else {
+                    this.baseSize = isBaby ? (Math.random() * 2 + 6) : (Math.random() * 6 + 14);
+                    this.speed = isBaby ? 2.8 : (Math.random() * 1.2 + 2.0);
+                }
+
                 this.size = this.baseSize;
-                this.speed = isBaby ? 2.8 : (Math.random() * 1.2 + 2.0);
                 this.health = 100; 
                 this.feedCount = 0; 
                 this.birthTime = Date.now(); 
+                this.lastMoneyMinute = 0;
                 this.isDead = false;
                 this.deadAlpha = 1.0;
                 this.isDragged = false;
@@ -355,10 +465,15 @@
                     { body: '#ff5964', back: '#c1121f' },
                     { body: '#70e000', back: '#38b000' }
                 ];
-                this.palette = palettes[Math.floor(Math.random() * palettes.length)];
+                
+                if (type === 'beta') this.palette = { body: '#7209b7', back: '#3a0ca3' };
+                else if (type === 'pirana') this.palette = { body: '#370617', back: '#03071e' };
+                else if (type === 'shark') this.palette = { body: '#6c757d', back: '#343a40' };
+                else this.palette = palettes[Math.floor(Math.random() * palettes.length)];
+
                 this.angle = Math.random() * Math.PI * 2;
                 this.targetAngle = this.angle;
-                this.name = isBaby ? 'Yavru Balık' : 'Balık';
+                this.name = type === 'shark' ? 'Köpekbalığı' : (type === 'pirana' ? 'Pirana' : (type === 'beta' ? 'Beta' : (isBaby ? 'Yavru Balık' : 'Balık')));
             }
 
             getAgeInMinutes() {
@@ -375,7 +490,39 @@
                     return;
                 }
 
-                if (this.getAgeInMinutes() >= 60) this.isDead = true;
+                // XP ve Seviye Sistemi (Yaşlandıkça XP ve artan para)
+                let currentAgeMin = this.getAgeInMinutes();
+                if (currentAgeMin > this.lastMoneyMinute) {
+                    money += (5 * this.level);
+                    this.xp += 15;
+                    if (this.xp >= 50 * this.level) {
+                        this.level++;
+                        this.size = Math.min(this.baseSize * 1.6, this.size * 1.15);
+                    }
+                    this.lastMoneyMinute = currentAgeMin;
+                }
+
+                // Besin zinciri kontrolü
+                if (this.type === 'shark' || this.type === 'pirana' || this.type === 'beta') {
+                    let prey = fishes.find(f => {
+                        if (f === this || f.isDead) return false;
+                        if (this.type === 'shark') return f.type === 'pirana' || f.type === 'beta' || f.type === 'normal' || f.isBaby;
+                        if (this.type === 'pirana') return f.type === 'beta' || f.type === 'normal' || f.isBaby;
+                        if (this.type === 'beta') return (f.type === 'normal' || f.isBaby) && f.baseSize < 16;
+                        return false;
+                    });
+
+                    if (prey) {
+                        let dx = prey.x - this.x; let dy = prey.y - this.y;
+                        let dist = Math.hypot(dx, dy);
+                        this.targetAngle = Math.atan2(dy, dx);
+                        if (dist < 15) {
+                            prey.isDead = true;
+                            this.xp += 30;
+                            this.feedCount += 10;
+                        }
+                    }
+                }
 
                 if (isMiddleMouseDown) {
                     let dx = mouseX - this.x;
@@ -390,15 +537,16 @@
                 }
 
                 let targetX = null, targetY = null, closestDist = Infinity;
-                for (let food of foods) {
-                    let dist = Math.hypot(food.x - this.x, food.y - this.y);
-                    if (dist < closestDist) {
-                        closestDist = dist; targetX = food.x; targetY = food.y;
+                if (this.type === 'normal' || this.isBaby || Math.random() > 0.05) {
+                    for (let food of foods) {
+                        let dist = Math.hypot(food.x - this.x, food.y - this.y);
+                        if (dist < closestDist) {
+                            closestDist = dist; targetX = food.x; targetY = food.y;
+                        }
                     }
                 }
 
                 let currentMoveSpeed = this.speed;
-
                 if (targetX !== null) {
                     let dx = targetX - this.x; let dy = targetY - this.y;
                     this.targetAngle = Math.atan2(dy, dx);
@@ -431,19 +579,29 @@
 
                 ctx.fillStyle = this.palette.body;
                 ctx.beginPath();
-                let length = this.size * 2.2;
+                let length = this.size * (this.type === 'beta' ? 2.6 : 2.2);
                 ctx.ellipse(0, 0, length / 2, this.size / 1.3, 0, 0, Math.PI * 2);
                 ctx.fill();
+
+                if (this.type === 'beta') {
+                    ctx.fillStyle = this.palette.back;
+                    ctx.beginPath();
+                    ctx.moveTo(-length / 2, 0); ctx.lineTo(-length / 2 - 18, -15);
+                    ctx.lineTo(-length / 2 - 22, 0); ctx.lineTo(-length / 2 - 18, 15);
+                    ctx.closePath(); ctx.fill();
+                }
 
                 ctx.fillStyle = this.palette.back;
                 ctx.beginPath();
                 ctx.ellipse(0, -this.size / 3, length / 2.2, this.size / 3, 0, 0, Math.PI);
                 ctx.fill();
 
-                ctx.beginPath();
-                let tx = -length / 2;
-                ctx.moveTo(tx, 0); ctx.lineTo(tx - 10, -8); ctx.lineTo(tx - 10, 8);
-                ctx.closePath(); ctx.fill();
+                if (this.type !== 'beta') {
+                    ctx.beginPath();
+                    let tx = -length / 2;
+                    ctx.moveTo(tx, 0); ctx.lineTo(tx - 10, -8); ctx.lineTo(tx - 10, 8);
+                    ctx.closePath(); ctx.fill();
+                }
 
                 ctx.fillStyle = '#ffffff';
                 ctx.beginPath(); ctx.arc(this.size / 2, -this.size / 5, this.size / 4, 0, Math.PI * 2); ctx.fill();
@@ -457,7 +615,7 @@
                     ctx.fillStyle = 'rgba(255,255,255,0.85)';
                     ctx.font = '10px sans-serif';
                     ctx.textAlign = 'center';
-                    ctx.fillText(this.name, this.x, this.y - this.size - 8);
+                    ctx.fillText(`${this.name} (Lv.${this.level})`, this.x, this.y - this.size - 8);
                     ctx.restore();
                 }
             }
@@ -488,58 +646,48 @@
             }
         }
         const jellies = Array.from({length: 4}, () => new Jellyfish());
-
         let fishes = [];
 
         function saveData() {
             const data = {
-                temperature, oxygen, pollution, glassDirty, season,
-                foods: foods.map(f => ({x: f.x, y: f.y, type: f.type, isAtBottom: f.isAtBottom})),
+                temperature, phLevel, oxygen, pollution, glassDirty, season, money, hasAutoFeeder, decorations,
                 fishes: fishes.filter(f => !f.isDead).map(f => ({
-                    x: f.x, y: f.y, isBaby: f.isBaby, species: f.species,
+                    x: f.x, y: f.y, isBaby: f.isBaby, type: f.type, level: f.level, xp: f.xp,
                     size: f.size, speed: f.speed, feedCount: f.feedCount,
                     birthTime: f.birthTime, name: f.name, palette: f.palette
                 }))
             };
-            localStorage.setItem('aquarium_save_v201', JSON.stringify(data));
+            localStorage.setItem('aquarium_save_v400', JSON.stringify(data));
         }
 
         function loadData() {
-            const raw = localStorage.getItem('aquarium_save_v201');
+            const raw = localStorage.getItem('aquarium_save_v400');
             if (!raw) {
-                for (let i = 0; i < 8; i++) fishes.push(new Fish(Math.random() * canvas.width, Math.random() * (canvas.height - 150)));
+                for (let i = 0; i < 5; i++) fishes.push(new Fish(Math.random() * canvas.width, Math.random() * (canvas.height - 150)));
                 return;
             }
             try {
                 const data = JSON.parse(raw);
                 temperature = data.temperature || 24;
+                phLevel = data.phLevel || 7.0;
                 oxygen = data.oxygen || 85;
                 pollution = data.pollution || 0;
                 glassDirty = data.glassDirty || 0;
                 season = data.season || 'kış';
+                money = data.money || 50;
+                hasAutoFeeder = data.hasAutoFeeder || false;
+                decorations = data.decorations || [];
                 
                 document.getElementById('tempRange').value = temperature;
+                document.getElementById('phRange').value = phLevel;
                 updateEnv();
                 document.getElementById('seasonVal').innerText = season.toUpperCase();
 
-                if (data.foods) {
-                    foods = data.foods.map(f => {
-                        let food = new Food(f.x, f.y, f.type);
-                        food.isAtBottom = f.isAtBottom;
-                        return food;
-                    });
-                }
-
                 if (data.fishes) {
                     fishes = data.fishes.map(f => {
-                        let fish = new Fish(f.x, f.y, f.isBaby);
-                        fish.species = f.species;
-                        fish.size = f.size;
-                        fish.speed = f.speed;
-                        fish.feedCount = f.feedCount;
-                        fish.birthTime = f.birthTime;
-                        fish.name = f.name;
-                        fish.palette = f.palette;
+                        let fish = new Fish(f.x, f.y, f.isBaby, f.type || 'normal');
+                        fish.size = f.size; fish.speed = f.speed; fish.level = f.level || 1; fish.xp = f.xp || 0;
+                        fish.feedCount = f.feedCount; fish.birthTime = f.birthTime; fish.name = f.name; fish.palette = f.palette;
                         return fish;
                     });
                 }
@@ -548,18 +696,23 @@
 
         function resetData() {
             if (confirm("Akvaryumu sıfırlamak istediğine emin misin?")) {
-                localStorage.removeItem('aquarium_save_v201');
+                localStorage.removeItem('aquarium_save_v400');
                 location.reload();
             }
         }
 
-        // TIKLAMA VE FARE OLAYLARI
+        // Otomatik Yemleme Döngüsü (Afk Mode)
+        setInterval(() => {
+            if (hasAutoFeeder) {
+                foods.push(new Food(Math.random() * canvas.width, 30, 'normal'));
+            }
+        }, 10000);
+
         window.addEventListener('mousedown', (e) => {
             initAudio();
             mouseX = e.clientX; mouseY = e.clientY;
 
-            // Eğer menüye tıklandıysa kapatma yapma
-            if (e.target.closest('#fish-menu')) return;
+            if (e.target.closest('#fish-menu') || e.target.closest('#shop-panel') || e.target.closest('#ui')) return;
 
             if (e.button === 1) {
                 e.preventDefault();
@@ -576,7 +729,6 @@
             }
 
             if (e.button === 0) {
-                // Sadece dışarı tıklandığında kapansın
                 let target = fishes.find(f => !f.isDead && Math.hypot(f.x - mouseX, f.y - mouseY) < f.size + 15);
                 if (!target && menuTargetFish) closeFishMenu();
 
@@ -595,6 +747,13 @@
                     return;
                 }
 
+                // Dekor Sürükle Bırak Kontrolü
+                let clickedDeco = decorations.find(d => Math.hypot(d.x - mouseX, d.y - mouseY) < d.r + 10);
+                if (clickedDeco) {
+                    draggedDeco = clickedDeco;
+                    return;
+                }
+
                 let clickedFish = fishes.find(f => !f.isDead && Math.hypot(f.x - mouseX, f.y - mouseY) < f.size + 15);
                 if (clickedFish) {
                     draggedFish = clickedFish;
@@ -610,7 +769,6 @@
         window.addEventListener('mousemove', (e) => {
             mouseX = e.clientX; mouseY = e.clientY;
 
-            // OKSİJEN FIRTINASI AÇIKKEN MOUSE'DAN BALONCUK ÇIKMASI
             if (isBubbleStormActive) {
                 for (let i = 0; i < 2; i++) {
                     cursorBubbles.push(new CursorBubble(mouseX + (Math.random()*12 - 6), mouseY + (Math.random()*12 - 6)));
@@ -622,6 +780,11 @@
                 draggedFish.y = mouseY;
             }
 
+            if (draggedDeco) {
+                draggedDeco.x = mouseX;
+                draggedDeco.y = Math.max(canvas.height - 60, Math.min(canvas.height - 20, mouseY));
+            }
+
             if (activeTool === 'clean' && e.buttons === 1) {
                 glassDirty = Math.max(0, glassDirty - 1.5);
                 ripples.push(new Ripple(mouseX, mouseY));
@@ -630,9 +793,9 @@
 
         window.addEventListener('mouseup', (e) => {
             if (e.button === 1) isMiddleMouseDown = false;
-            if (e.button === 0 && draggedFish) {
-                draggedFish.isDragged = false;
-                draggedFish = null;
+            if (e.button === 0) {
+                if (draggedFish) { draggedFish.isDragged = false; draggedFish = null; }
+                if (draggedDeco) { draggedDeco = null; }
             }
         });
 
@@ -646,8 +809,8 @@
             menu.style.top = Math.min(y, window.innerHeight - 200) + 'px';
             
             document.getElementById('menu-fish-name').value = fish.name || '';
+            document.getElementById('menu-fish-lvl').innerText = fish.level;
             document.getElementById('menu-fish-age').innerText = fish.getAgeInMinutes() + ' dk';
-            document.getElementById('menu-fish-feed').innerText = fish.feedCount + '/50';
             document.getElementById('menu-fish-health').innerText = Math.floor(fish.health) + '%';
         }
 
@@ -664,14 +827,12 @@
                 msg.style.display = 'block';
                 setTimeout(() => { msg.style.display = 'none'; }, 2000);
             }
-            // Artık otomatik kapanmıyor! İstediği zaman ✖ butonu ile kapatacak.
         }
 
         function addFishBatch() {
-            for(let i=0; i<5; i++) fishes.push(new Fish(Math.random() * canvas.width, Math.random() * (canvas.height - 150)));
+            for(let i=0; i<4; i++) fishes.push(new Fish(Math.random() * canvas.width, Math.random() * (canvas.height - 150)));
         }
 
-        // İMLEÇTEN ÇIKAN BALONCUK SINIFI
         class CursorBubble {
             constructor(x, y) {
                 this.x = x; this.y = y;
@@ -680,11 +841,7 @@
                 this.speedX = (Math.random() - 0.5) * 1.5;
                 this.alpha = 1;
             }
-            update() {
-                this.y -= this.speedY;
-                this.x += this.speedX;
-                this.alpha -= 0.02;
-            }
+            update() { this.y -= this.speedY; this.x += this.speedX; this.alpha -= 0.02; }
             draw() {
                 if (this.alpha <= 0) return;
                 ctx.fillStyle = `rgba(0, 220, 255, ${this.alpha})`;
@@ -720,78 +877,80 @@
         }, 120000);
 
         setInterval(() => {
-            if (isBubbleStormActive) {
-                oxygen = Math.min(100, oxygen + 10);
-            }
+            if (isBubbleStormActive) oxygen = Math.min(100, oxygen + 10);
         }, 5000);
 
         setInterval(() => {
             glassDirty = Math.min(100, glassDirty + 0.15);
-
-            let isUnsafeTemp = (season === 'kış' && temperature < 16) || (season === 'yaz' && temperature > 28);
+            let isUnsafeTemp = (season === 'kış' && temperature < 16) || (season === 'yaz' && temperature > 28) || (phLevel < 6.2 || phLevel > 8.0);
             if (isUnsafeTemp) {
                 tempDangerTimer++;
                 if (tempDangerTimer > 10) {
                     fishes.forEach(f => { if(!f.isDead && Math.random() < 0.15) f.isDead = true; });
                 }
-            } else {
-                tempDangerTimer = 0;
-            }
-
-            if (pollution >= 100) {
-                fishes.forEach(f => f.isDead = true);
-            }
+            } else { tempDangerTimer = 0; }
+            if (pollution >= 100) fishes.forEach(f => f.isDead = true);
         }, 1000);
 
         setInterval(saveData, 2000);
 
         function animate() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-
             oxygen = Math.max(0, oxygen - 0.005);
 
             document.getElementById('oxVal').innerText = Math.floor(oxygen) + '%';
             document.getElementById('pollutionVal').innerText = Math.floor(pollution) + '%';
             document.getElementById('glassVal').innerText = Math.floor(glassDirty) + '%';
+            document.getElementById('moneyCount').innerText = money;
 
             let bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-            if (season === 'kış') {
-                bgGrad.addColorStop(0, '#002855');
-                bgGrad.addColorStop(1, '#000511');
+            if (isNightMode) {
+                bgGrad.addColorStop(0, '#000814');
+                bgGrad.addColorStop(1, '#000000');
             } else {
-                bgGrad.addColorStop(0, '#0077b6');
-                bgGrad.addColorStop(1, '#03045e');
+                if (season === 'kış') {
+                    bgGrad.addColorStop(0, '#002855'); bgGrad.addColorStop(1, '#000511');
+                } else {
+                    bgGrad.addColorStop(0, '#0077b6'); bgGrad.addColorStop(1, '#03045e');
+                }
             }
             ctx.fillStyle = bgGrad; 
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Batık Sandık Dekorasyonu (Akvaryumun Dibi)
+            // Sandık ve Kayalar
             ctx.save();
             let chestX = canvas.width - 120;
             let chestY = canvas.height - 45;
-            ctx.fillStyle = '#6b4226';
-            ctx.fillRect(chestX, chestY, 40, 25);
-            ctx.fillStyle = '#ffb703';
-            ctx.fillRect(chestX + 16, chestY + 8, 8, 8);
+            ctx.fillStyle = '#6b4226'; ctx.fillRect(chestX, chestY, 40, 25);
+            ctx.fillStyle = '#ffb703'; ctx.fillRect(chestX + 16, chestY + 8, 8, 8);
+
+            decorations.forEach(dec => {
+                ctx.fillStyle = '#adb5bd';
+                ctx.beginPath();
+                ctx.arc(dec.x, dec.y, dec.r, Math.PI, 0, false);
+                ctx.fill();
+            });
             ctx.restore();
 
-            // Işık süzülmeleri
-            ctx.save();
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
-            for(let i=0; i<3; i++) {
-                ctx.beginPath();
-                ctx.moveTo(100 + i*300, 0);
-                ctx.lineTo(200 + i*300, canvas.height);
-                ctx.lineTo(280 + i*300, canvas.height);
-                ctx.lineTo(150 + i*300, 0);
-                ctx.fill();
+            if (!isNightMode) {
+                ctx.save();
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
+                for(let i=0; i<3; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(100 + i*300, 0); ctx.lineTo(200 + i*300, canvas.height);
+                    ctx.lineTo(280 + i*300, canvas.height); ctx.lineTo(150 + i*300, 0);
+                    ctx.fill();
+                }
+                ctx.restore();
             }
-            ctx.restore();
 
             jellies.forEach(j => { j.update(); j.draw(); });
             bubbles.forEach(b => { b.update(); b.draw(); });
 
-            // Imleç Baloncukları Çizimi
+            if (isNightMode) {
+                crabs.forEach(c => { c.update(); c.draw(); });
+            }
+
             for (let i = cursorBubbles.length - 1; i >= 0; i--) {
                 let cb = cursorBubbles[i];
                 cb.update(); cb.draw();
@@ -799,19 +958,16 @@
             }
 
             for (let i = foods.length - 1; i >= 0; i--) {
-                let f = foods[i]; 
-                f.update(); 
-                f.draw();
-
+                let f = foods[i]; f.update(); f.draw();
                 let eaten = false;
                 for (let fish of fishes) {
                     if (!fish.isDead && Math.hypot(fish.x - f.x, fish.y - f.y) < fish.size + 10) {
                         eaten = true;
                         fish.feedCount += (f.type === 'tropical' ? 3 : 1);
-
-                        if (fish.feedCount >= 50) {
+                        fish.xp += 10;
+                        if (fish.feedCount >= 50 && fish.type === 'normal') {
                             fish.feedCount = 0;
-                            let babyNum = Math.floor(Math.random() * 7) + 1;
+                            let babyNum = Math.floor(Math.random() * 4) + 1;
                             for(let b=0; b<babyNum; b++) {
                                 fishes.push(new Fish(fish.x + (Math.random()*20-10), fish.y + (Math.random()*20-10), true));
                             }
@@ -847,7 +1003,7 @@
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
             }
 
-            if (season === 'kış') {
+            if (season === 'kış' && !isNightMode) {
                 ctx.save();
                 ctx.strokeStyle = 'rgba(200, 240, 255, 0.3)';
                 ctx.lineWidth = 10;
